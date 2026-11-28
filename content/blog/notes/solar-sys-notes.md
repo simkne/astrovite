@@ -6,14 +6,13 @@ date: 2026-11-28
 draft: true
 private: false
 ---
-
-
 ## all things matter
-Good call — 800 W covers you comfortably even in winter. Recalculating for 24 V:
+## 800 W system 24 V:
 
-# Load: unchanged at ~840 Wh/day (35 W × 24 h).
+# Load: ~840 Wh/day (35 W × 24 h).
 
-**Solar (800 W):** Worst case at 2 sun-hours/day: 800 × 2 × 0.75 ≈ **1200 Wh/day** — that's ~40% surplus even in bad months. At 3 hours: ~1800 Wh. You're covered; no further upsizing needed.
+**Solar (800 W):** 
+Worst case at 2 sun-hours/day: 800 × 2 × 0.75 ≈ **1200 Wh/day** — that's ~40% surplus even in bad months. At 3 hours: ~1800 Wh. You're covered; no further upsizing needed.
 
 **Battery (24 V):**
 - 840 Wh ÷ 24 V = 35 Ah/day.
