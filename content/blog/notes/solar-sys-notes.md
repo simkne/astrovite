@@ -12,7 +12,7 @@ private: false
 # Load: ~840 Wh/day (35 W × 24 h).
 
 **Solar (800 W):** 
-Worst case at 2 sun-hours/day: 800 × 2 × 0.75 ≈ **1200 Wh/day** — that's ~40% surplus even in bad months. At 3 hours: ~1800 Wh. You're covered; no further upsizing needed.
+Worst case at 2 sun-hours/ay: 800 × 2 × 0.75 ≈ **1200 Wh/day** — that's ~40% surplus even in bad months. At 3 hours: ~1800 Wh. You're covered; no further upsizing needed.
 
 **Battery (24 V):**
 - 840 Wh ÷ 24 V = 35 Ah/day.
@@ -33,8 +33,42 @@ Worst case at 2 sun-hours/day: 800 × 2 × 0.75 ≈ **1200 Wh/day** — that's ~
 | 6 | Mounting rails/brackets | roof or ground mount for 4 panels | 1 set | ~$50–80 | — |
 | 7 | *(optional)* Inverter | 300 W pure sine, 24 V input | 1 | ~$80–150 | — |
 
-**Total: roughly $955–1390** ($875–1240 if you skip the inverter, i.e. your loads run directly on 24 V DC).
 
-Notes: if you buy two 12 V batteries instead of a 24 V unit, put them in **series**, never parallel. And keep the DC breaker between panels and controller, plus a fuse on the battery line — the battery is the fire-risk point, not the panels.
 
-Send me your region/country and I'll adjust the sun-hour assumption, or drop in your actual product links and I'll redo the exact total.
+
+Nice finds — those are aggressive prices. Quick sanity check, then the cable list.
+
+**System reality check (now 12 V, since that's your battery):**
+- 860 W array on a 12 V bank: the Victron 100/50 will clip slightly at peak noon (~50 A ≈ 700 W max charge), but that headroom is exactly what keeps winter production decent. Not a problem, just don't add more panels.
+- Wire the two panels in **series** (if both 430 W are same model, Voc ~38–40 V each → ~78 V series; stays under the 100 V limit, but check the datasheet at cold temps — Voc rises ~10% below 0 °C). Series = ~13 A on the PV cable, cheaper wiring, less loss.
+- Battery: 12 V 100 Ah = 1280 Wh. Your daily 840 Wh is ~66% daily cycling — LiFePO4 handles it, but autonomy is barely 1 day. I'd plan to add a second identical 100 Ah in **parallel** later (+270 €) for two-day buffer. Optional, not blocking.
+
+**Cable & protection advice:**
+
+| Connection | Recommendation | Why |
+|---|---|---|
+| Panels → MPPT | 2× **6 mm² solar cable with MC4 plugs**, cut to your run length | Series wiring → only ~13 A; 6 mm² is fine up to ~20 m with negligible loss |
+| MPPT → battery | **16 mm²** up to 1.5 m, **25 mm²** if 2–3 m | 50 A max charge; short thick runs, this is the high-current path |
+| Battery → fuse → loads | 10 mm² + **MIDI/MEGA fuse 60 A** close to the battery + terminal | Protects against short; battery-side fuse is non-negotiable |
+| Battery → MPPT | Fuse **60 A** between battery and controller too (or one fused battery terminal feeding both) | Same reason |
+| MPPT → DC loads | **2.5 mm²** + 10 A blade fuse on positive wire | Your 35 W load pulls ~3 A at 12 V |
+
+Also grab: **Victron SmartSolar needs no VE.Direct cable unless you want Bluetooth bypass** — the Smart model has Bluetooth built in. Add a cheap **battery temperature sensor** (~15 €) — Victron supports it and it improves charging accuracy outdoors.
+
+**Updated order list:**
+
+| # | Item | Price | Link |
+|---|------|-------|------|
+| 1 | Victron SmartSolar MPPT 100/50 | 130 € | ✅ yours |
+| 2 | 2× 430 W panels | 130 € | ✅ yours |
+| 3 | LiFePO4 12 V 100 Ah | 270 € | ✅ yours |
+| 4 | 6 mm² PV cable (2 colors, with MC4, ~20 m) | ~35 € | — |
+| 5 | 16 mm² battery cable (~3 m) + lugs | ~20 € | — |
+| 6 | 2.5 mm² load cable + 10 A fuse holder | ~10 € | — |
+| 7 | 60 A MEGA fuse + holder (×1), MIDI fuse holder (×1) | ~20 € | — |
+| 8 | Panel mounting brackets/rails | ~40 € | — |
+| 9 | Battery temp sensor (Victron) | ~15 € | — |
+
+**Total: ~530 € core + ~140 € accessories ≈ 670 €** (745 € if you later add the second battery).
+
+Tell me your panel-to-controller distance and I'll confirm the 6 mm² is right or bump you to 10 mm².
